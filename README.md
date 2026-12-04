@@ -1,10 +1,12 @@
 # SWATKG-RAG
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24806833.svg)](https://doi.org/10.5281/zenodo.24806833)
+
 Code for the paper *Mitigating Hallucinations in Large Language Models for SWAT Model Parameter Understanding through Knowledge Graph Constraints* (submitted to *Scientific Reports*).
 
 SWATKG-RAG answers questions about the Soil and Water Assessment Tool (SWAT) by predicting sets of file–parameter pairs. It extracts a knowledge graph of SWAT files, parameters, and scenarios from the SWAT input/output documentation, retrieves file-conditioned parameter entities from the graph with sparse, dense, and symbolic matching, restricts a large language model (LLM) to selecting among these candidates, and validates the predicted pairs against the graph.
 
-This repository contains **code only**. The knowledge graph, the question-answering benchmark, the audit sheets, and the model outputs are not included (see [Data](#data)).
+This repository contains **code only**. It starts from the LLM-extracted knowledge graph (`swat_kg.json`); the LLM extraction step itself is not part of this release. The knowledge graph, the question-answering benchmark, the audit sheets, and the model outputs are not included (see [Data](#data)).
 
 ## Repository structure
 
