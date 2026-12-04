@@ -4,8 +4,8 @@ The earlier `filter_golden_dataset.py` rewrote file names through a normalisatio
 folded the input files .sub/.hru into OUTPUT.SUB/OUTPUT.HRU. Here the original answers
 (dataset/swat_qa_dataset_backup.json) are re-canonicalised against KG v2 with the fixed rules.
 
-Split: questions Q_0001..Q_0100 are the expert-written seed questions ("dev"); the rest are
-generated from manual sections and expert-verified ("test").
+Split: the first 100 questions of the evaluation set (in file order) were written by domain experts
+("dev"); the remaining 346 were generated from manual sections and expert-verified ("test").
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def main() -> None:
     backup = {s["query_id"]: s for s in json.load(open("dataset/swat_qa_dataset_backup.json", encoding="utf-8"))}
     old = json.load(open("dataset/swat_qa_dataset_golden.json", encoding="utf-8"))
     stats = Counter(); out = []; not_in_graph = []
-    for item in old:
+    for idx, item in enumerate(old):
         src = backup[item["query_id"]]
         seen, paths = set(), []
         for p in src["ground_truth_paths"]:
@@ -39,7 +39,7 @@ def main() -> None:
             if not in_graph:
                 not_in_graph.append({"query_id": item["query_id"], "file": t.file, "parameter": t.parameter})
             paths.append({"file": t.file, "parameter": t.parameter})
-        split = "dev" if re.fullmatch(r"Q_0(0\d\d|100)", item["query_id"]) else "test"
+        split = "dev" if idx < 100 else "test"  # first 100 questions are expert-written
         stats[f"split_{split}"] += 1
         out.append({"query_id": item["query_id"], "nl_query": src["nl_query"], "difficulty": src["difficulty"],
                     "split": split, "ground_truth_paths": paths})
