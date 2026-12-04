@@ -1,0 +1,48 @@
+{
+  "title": "SWATKG-RAG: knowledge-graph-constrained question answering for SWAT model files and parameters",
+  "upload_type": "software",
+  "description": "Code for the paper 'Mitigating Hallucinations in Large Language Models for SWAT Model Parameter Understanding through Knowledge Graph Constraints'. It contains knowledge graph construction and curation, sparse, dense, and symbolic retrieval of file-conditioned parameter entities, the text-retrieval baseline, the LLM experiment runners, evaluation, audits, and the scripts that produce the tables and figures of the paper. Data and model outputs are not included.",
+  "creators": [
+    {
+      "name": "Yan, Cheng",
+      "affiliation": "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+    },
+    {
+      "name": "Zhang, Yusong",
+      "affiliation": "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+    },
+    {
+      "name": "Zhao, Qiang",
+      "affiliation": "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+    },
+    {
+      "name": "Tao, Jiangping",
+      "affiliation": "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+    },
+    {
+      "name": "Lin, Ziyuan",
+      "affiliation": "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+    },
+    {
+      "name": "Zhang, Yanting",
+      "affiliation": "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+    },
+    {
+      "name": "Wang, Cheng",
+      "affiliation": "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+    },
+    {
+      "name": "Li, Chong",
+      "affiliation": "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "SWAT",
+    "knowledge graph",
+    "large language models",
+    "hallucination",
+    "retrieval-augmented generation"
+  ],
+  "version": "1.0.0"
+}

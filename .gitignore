@@ -1,0 +1,13 @@
+# data and results are not part of this repository
+dataset/
+output/
+models/
+rag/index/
+swat_kg.json
+*.json.bak
+# environment
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

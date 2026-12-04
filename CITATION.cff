@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "SWATKG-RAG: knowledge-graph-constrained question answering for SWAT model files and parameters"
+version: 1.0.0
+license: MIT
+type: software
+authors:
+  - family-names: Yan
+    given-names: Cheng
+    affiliation: "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+  - family-names: Zhang
+    given-names: Yusong
+    affiliation: "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+  - family-names: Zhao
+    given-names: Qiang
+    affiliation: "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+  - family-names: Tao
+    given-names: Jiangping
+    affiliation: "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+  - family-names: Lin
+    given-names: Ziyuan
+    affiliation: "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+  - family-names: Zhang
+    given-names: Yanting
+    affiliation: "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+  - family-names: Wang
+    given-names: Cheng
+    affiliation: "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
+  - family-names: Li
+    given-names: Chong
+    affiliation: "National Engineering Research Center of Eco-environment in the Yangtze River Economic Belt, China Three Gorges Corporation, Wuhan, China"
