@@ -1,0 +1,2676 @@
+[
+ {
+  "query_id": "Q_0001",
+  "difficulty": "Easy",
+  "question": "What is the sediment yield of each subbasin?",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0008",
+  "difficulty": "Easy",
+  "question": "What are the annual total nitrogen and total phosphorus loads leaving the outlet of each subbasin?",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0014",
+  "difficulty": "Easy",
+  "question": "For automatic calibration I need to determine which parameters the runoff simulation is most sensitive to. Please list the core hydrological parameters for a sensitivity analysis, including the SCS curve number, the available water capacity of the soil, and the groundwater \"revap\" coefficient.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_REVAP"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0023",
+  "difficulty": "Easy",
+  "question": "I need the current settings of the USLE soil erodibility factor (K) and the slope and slope-length factors of each HRU in the current project, for a comparative analysis during model calibration.",
+  "ground_truth_paths": [
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "HRU_SLP"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0035",
+  "difficulty": "Easy",
+  "question": "Please show the settings of the pesticide adsorption coefficient (AP_EF) and photolysis half-life (HLIFE_S) for each HRU in the project, to assess the persistence and migration risk of pesticides in the soil.",
+  "ground_truth_paths": [
+   {
+    "file": "PEST.DAT",
+    "parameter": "AP_EF"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "HLIFE_S"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0089",
+  "difficulty": "Easy",
+  "question": "Please export the daily total nitrogen (TOTN) and total phosphorus (TOTP) loads at the outlet of each subbasin of the Heidingzi River basin for the wet season (June to September) of each of the last five years, to analyse the seasonal pattern of non-point-source pollution in the basin.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0371",
+  "difficulty": "Easy",
+  "question": "What were the monthly total nitrogen and total phosphorus loads at the outlet of the Heidingzi River basin over the last three years?",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0458",
+  "difficulty": "Easy",
+  "question": "Please export the monthly total nitrogen (TOTN) and total phosphorus (TOTP) loads at the outlet of the Heidingzi River basin from 2018 to 2020; I want to examine the seasonal pattern of nutrient export over these three years.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0461",
+  "difficulty": "Easy",
+  "question": "I need the settings of the SCS curve number (CN2) and the biological mixing efficiency (BIOMIX) for each HRU in the current model, for the next comparative analysis during calibration.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0662",
+  "difficulty": "Easy",
+  "question": "What were the total nitrogen (TN) and total phosphorus (TP) outputs at the outlet of the main channel of the Heidingzi River basin over the past year?",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0782",
+  "difficulty": "Easy",
+  "question": "Please export the monthly total nitrogen (TOTN) and total phosphorus (TOTP) loads in the water at the outlet of the Heidingzi River basin, to assess compliance with water-quality standards over the last two years.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0818",
+  "difficulty": "Easy",
+  "question": "I want to see the initial plant-growth settings of each HRU, including the current values of the initial leaf area index (LAI_INIT) and the initial biomass (BIO_INIT), mainly to compare model initialisations.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "LAI_INIT"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIO_INIT"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0833",
+  "difficulty": "Easy",
+  "question": "Please show the Manning's coefficient and the effective hydraulic conductivity currently configured for the grassed waterways of each HRU in the demonstration area, to assess the current level of protection.",
+  "ground_truth_paths": [
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "HRU_SLP"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0986",
+  "difficulty": "Easy",
+  "question": "Please export the mean monthly water yield and sediment yield of each subbasin of the Heidingzi River basin; I want to compare the water-sediment relationship of the subbasins between 2018 and 2020.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1001",
+  "difficulty": "Easy",
+  "question": "I want to see the current values of the SCS curve number CN2 and the available soil water capacity SOL_AWC of each HRU, for a sensitivity analysis before calibration to identify the parameters with the strongest effect on the runoff simulation.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1130",
+  "difficulty": "Easy",
+  "question": "I want to see the pesticide-application settings of each HRU in the existing SWAT project, including the soil adsorption coefficient, the degradation half-life, and the application efficiency, to check whether the initial model settings are reasonable.",
+  "ground_truth_paths": [
+   {
+    "file": "PEST.DAT",
+    "parameter": "SKOC"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "HLIFE_S"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "AP_EF"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1208",
+  "difficulty": "Easy",
+  "question": "Please show the soil adsorption coefficient (SKOC) and the degradation half-life (HLIFE_S) of each pesticide in the PEST.DAT database, to assess the environmental fate of a new pesticide that is about to be introduced.",
+  "ground_truth_paths": [
+   {
+    "file": "PEST.DAT",
+    "parameter": "SKOC"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "HLIFE_S"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "AP_EF"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "WSOL"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1337",
+  "difficulty": "Easy",
+  "question": "I want to see the adsorption coefficient, the aerobic degradation half-life, and the application efficiency factor of each pesticide in the pesticide database of the current project, for a comparison with similar studies.",
+  "ground_truth_paths": [
+   {
+    "file": "PEST.DAT",
+    "parameter": "SKOC"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "HLIFE_S"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "AP_EF"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1358",
+  "difficulty": "Easy",
+  "question": "Please show the pesticide-database parameters currently configured for the agricultural HRUs of the Heidingzi River basin, including the organic-carbon partition coefficient of the pesticide in soil (SKOC), the half-life in soil (HLIFE_S), and the application efficiency (AP_EF), to assess the risk of pesticide use.",
+  "ground_truth_paths": [
+   {
+    "file": "PEST.DAT",
+    "parameter": "SKOC"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "HLIFE_S"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "AP_EF"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1418",
+  "difficulty": "Easy",
+  "question": "I want to see the daily evapotranspiration (ET) and surface runoff depth of each subbasin of the Heidingzi River basin in 2020 and compare them with the precipitation over the same period.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "ET"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PRECIP"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SURQ"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1655",
+  "difficulty": "Easy",
+  "question": "I would like to check the pesticide-application settings of the agricultural HRUs, in particular whether the soil adsorption coefficient and the degradation half-life of the organophosphorus pesticides are set correctly, for a comparison at project acceptance.",
+  "ground_truth_paths": [
+   {
+    "file": "PEST.DAT",
+    "parameter": "SKOC"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "HLIFE_S"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "AP_EF"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "PEST_ID"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "FRT_KG"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1715",
+  "difficulty": "Easy",
+  "question": "Please show the current SCS curve number (CN2) of each HRU; these values will later be adjusted in a post-fire restoration scenario to assess differences in the hydrological response.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1784",
+  "difficulty": "Easy",
+  "question": "I want to see the current SCS curve number (CN2) of each HRU in the model and the available water capacity of the soil (AWC), in preparation for a sensitivity analysis of the runoff parameters.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1823",
+  "difficulty": "Easy",
+  "question": "I am preparing an automatic calibration of the model and first need the current SCS curve number (CN2) of each subbasin and the distribution of the initial soil water content (SOL_AWC), as a baseline for the sensitivity analysis.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2138",
+  "difficulty": "Easy",
+  "question": "I want to see the current Manning's coefficient (CH_N) and channel hydraulic conductivity (CH_K) of the channel of each subbasin, for validating the hydrological model.",
+  "ground_truth_paths": [
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2273",
+  "difficulty": "Easy",
+  "question": "I need the degradation half-lives and soil adsorption coefficients configured for the pesticides in the current model, mainly to assess how pesticides are retained in the basin. Please export the relevant parameters from PEST.DAT.",
+  "ground_truth_paths": [
+   {
+    "file": "PEST.DAT",
+    "parameter": "HLIFE_S"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "SKOC"
+   },
+   {
+    "file": "PEST.DAT",
+    "parameter": "AP_EF"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2315",
+  "difficulty": "Easy",
+  "question": "What was the monthly outflow of the Heidingzi River reservoir over the last three years? I need to compare it with the observations of a downstream gauging station.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RSV",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.RSV",
+    "parameter": "FLOW_IN"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2441",
+  "difficulty": "Easy",
+  "question": "Before preparing a terracing plan, I need the current values of the USLE support practice factor (P) and the slope-length factor (LSL) of each HRU, to compare the situation before and after terracing.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "HRU_SLP"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2468",
+  "difficulty": "Easy",
+  "question": "Please show the current SCS curve number (CN2), USLE support practice factor (USLE_P), and land management factor (USLE_C) of the agricultural HRUs of the Heidingzi River basin, for a parameter sensitivity analysis before calibration.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2489",
+  "difficulty": "Easy",
+  "question": "I want to see the saturated hydraulic conductivity (SOL_K) of each soil type in the Heidingzi River basin, to assess the hydraulic conductivity in the Green & Ampt infiltration model. Please also provide the available water capacity (SOL_AWC) and the maximum rooting depth (SOL_ZMX) in the soil file, for an infiltration sensitivity analysis.",
+  "ground_truth_paths": [
+   {
+    "file": ".SOL",
+    "parameter": "SOL_K"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_ZMX"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_AUTO_E3F1FB",
+  "difficulty": "Medium",
+  "question": "I need to analyse how plant biomass and the losses of organic nitrogen and organic phosphorus changed in each HRU after mowing operations in the summers of the last two years, in order to assess the effect of mowing on nutrient losses.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "BIOM"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "ORGN"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "ORGP"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ORGN"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ORGP"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0021",
+  "difficulty": "Medium",
+  "question": "To assess the environmental benefit of soil-test-based fertilisation in an agricultural demonstration area upstream, I need to analyse the trend of the total nitrogen and total phosphorus fluxes at the subbasin outlets of the area from 2019 to 2022 and compare the fertiliser application intensity (inorganic nitrogen and phosphorus content) of different fields. Please provide the relevant data.",
+  "ground_truth_paths": [
+   {
+    "file": "FERT.DAT",
+    "parameter": "FMINN"
+   },
+   {
+    "file": "FERT.DAT",
+    "parameter": "FMINP"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ORGN"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ORGP"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0144",
+  "difficulty": "Medium",
+  "question": "To assess the soil and water conservation effect of contour strip cropping on sloping farmland, I need to compare the trend of the sediment yield of each subbasin in the area over the last three years (2018-2020) and see how the USLE soil erodibility factor and the cover and management factor were adjusted.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0156",
+  "difficulty": "Medium",
+  "question": "Please analyse the trend of the mean daily flow and the sediment output at the outlet of the Heidingzi River basin during the wet seasons of the last three years, and compare it with the hillslope sediment yield of the upstream subbasins to identify the main sediment source areas.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "SED_OUT"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0210",
+  "difficulty": "Medium",
+  "question": "Please analyse the trends of the water-balance components of the upstream subbasins of the Heidingzi River basin during the wet seasons of the last ten years (2010-2019), including the interannual evolution of surface runoff, groundwater flow, evapotranspiration, and soil water content.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SURQ"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "GW_Q"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ET"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SW"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "PERC"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0231",
+  "difficulty": "Medium",
+  "question": "To assess the actual water savings after the strictest water-resources management system was introduced in a downstream irrigation district, we need the monthly consumptive water use of each subbasin over the last five years (2019-2023) and a comparison of the timing and location of reservoir releases and irrigation withdrawals. Please give a complete set of indicators for this analysis.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "PERC"
+   },
+   {
+    "file": "OUTPUT.RSV",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.RSV",
+    "parameter": "FLOW_IN"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0360",
+  "difficulty": "Medium",
+  "question": "To assess how grassed waterways built on downstream agricultural HRUs regulate sediment transport, please extract: (1) the sediment yield and sediment delivery of each subbasin before and after construction; (2) the slope length and slope of each HRU, to compare the conditions for sediment deposition; (3) the Manning's coefficient and hydraulic conductivity of the channel reaches, to judge whether the hydraulic conditions meet the design requirements of the grassed waterways.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SEDP"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "HRU_SLP"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "SLSOIL"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0450",
+  "difficulty": "Medium",
+  "question": "Please analyse the trends of the soil erosion modulus and sediment yield of each HRU after contouring was introduced on the upstream sloping farmland of the Heidingzi River basin over the last five years, and compare the soil and water conservation effect before and after the measure.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "USLE"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "HRU_SLP"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0510",
+  "difficulty": "Medium",
+  "question": "How can the effect of a fire on the hydrological processes of a basin be simulated with SWAT? I want to know how to set the parameters for the subsequent response of surface runoff and groundwater recharge after a burn operation in a particular subbasin.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "ESCO"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "EPCO"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "PERC"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0540",
+  "difficulty": "Medium",
+  "question": "We plan a sensitivity analysis of the model and need to identify the combination of parameters with the largest effect on the hydrological processes of the basin. Which key parameters should be calibrated, including the core variables related to surface runoff, groundwater, and evapotranspiration?",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "ESCO"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0585",
+  "difficulty": "Medium",
+  "question": "To assess the impact of climate change on the hydrology of the basin, we need to compare the trends of water yield and evapotranspiration of the subbasins under a scenario with a temperature increase of 2 °C. Please export the mean monthly water yield and evapotranspiration of each subbasin for 2010-2020.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ET"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0591",
+  "difficulty": "Medium",
+  "question": "I need to generate a daily weather series for 2015-2020 for a subbasin to fill gaps in the observed weather data. Please confirm the settings of the average number of days of precipitation in the month (PCPD) and the standard deviation of daily precipitation in the month (PCPSTD) for this subbasin in the weather generator.",
+  "ground_truth_paths": [
+   {
+    "file": ".WGN",
+    "parameter": "PCPD"
+   },
+   {
+    "file": ".WGN",
+    "parameter": "PCPSTD"
+   },
+   {
+    "file": ".WGN",
+    "parameter": "PCPMM"
+   },
+   {
+    "file": ".SUB",
+    "parameter": "SUB_KM"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0639",
+  "difficulty": "Medium",
+  "question": "Analyse the trends of snowmelt, precipitation, and total water yield of the upstream subbasins of the Heidingzi River basin in March and April of each year from 2015 to 2018, to characterise the spring water balance.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SNOMELT"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "PRECIP"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ET"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "PERC"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0729",
+  "difficulty": "Medium",
+  "question": "Please analyse the trends of the sediment yield (SYLD) and percolation (PERC) of each upstream HRU of the Heidingzi River basin after contour strip cropping was introduced over the last three years, and compare them with the sediment transport (SED_OUT) at the subbasin outlets, to assess the effect of the measure on water and sediment in the basin.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "SED_OUT"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0759",
+  "difficulty": "Medium",
+  "question": "Please analyse the trends of the sediment yield, surface runoff depth, and organic nitrogen and organic phosphorus loads in the wet and dry seasons from 2015 to 2019 in the upstream subbasins of the Heidingzi River basin after grassed waterways and filter strips were introduced.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SURQ"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ORGN"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ORGP"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1080",
+  "difficulty": "Medium",
+  "question": "To analyse how reservoir operation affects water quality in the downstream reach, we need to compare the time series of reservoir outflow with the nitrogen and phosphorus concentrations at a downstream monitoring section, taking into account the attenuation of pollutants in the main channel. Please provide the relevant model outputs.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RSV",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".WWQ",
+    "parameter": "P_N"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1224",
+  "difficulty": "Medium",
+  "question": "I want to know the trend of evapotranspiration during the growing season of the main cropland HRUs of the basin over the last five years and the water permeability of the soils of different fields, mainly to assess agricultural water-use efficiency. Please also check the USLE support practice factor and the vegetation cover and management factor in the management files of the cropland.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "ET"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1368",
+  "difficulty": "Medium",
+  "question": "For a global sensitivity analysis of the model parameters, I need to identify the parameters with the strongest effect on the nitrogen and phosphorus loads at the basin outlet. Please extract the SCS curve number (CN2) in the management file, the soil erodibility factor (USLE_K), the baseflow recession constant (ALPHA_BF) in the groundwater file, and the Manning's coefficient (CH_N(2)) in the channel file, for a subsequent Morris screening.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_K"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1431",
+  "difficulty": "Medium",
+  "question": "Please analyse the reduction of surface runoff and the trend of sediment yield during the wet seasons of the last three years for the upstream HRUs of the Heidingzi River basin after contour strip cropping was introduced, and give the baseline data from before the measure for comparison.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1485",
+  "difficulty": "Medium",
+  "question": "For calibrating the water-quality model of the basin, we need to compare observed and simulated daily flows at the upstream inflow section. Please extract the flow hydrograph at the upstream inflow section for the dry seasons of the last three years. I also want the current values of the baseflow recession constant (baseflow alpha factor) and the groundwater delay time in the model, to decide whether these parameters need to be calibrated.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1533",
+  "difficulty": "Medium",
+  "question": "Please analyse the seasonal pattern, from 2019 to 2022, of the conversion of residual surface biomass in each HRU after every mowing operation in the upstream hilly subbasins of the Heidingzi River basin, and of the corresponding organic nitrogen and organic phosphorus fluxes in surface runoff.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "BIOM"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "YLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ORGN"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ORGP"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1569",
+  "difficulty": "Medium",
+  "question": "To compare the effects of conventional urea and slow-release fertiliser applied during spring ploughing in the Heidingzi River basin over the last three years, I need the water-quality outputs at the outlet and in the downstream subbasins for the months of fertiliser application.",
+  "ground_truth_paths": [
+   {
+    "file": "FERT.DAT",
+    "parameter": "FMINN"
+   },
+   {
+    "file": "FERT.DAT",
+    "parameter": "FMINP"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "FERT_ID"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1662",
+  "difficulty": "Medium",
+  "question": "Analyse the trends of monthly flow and sediment transport in the main channel over the last three years after terracing of sloping farmland in the upstream subbasins of the Heidingzi River basin, and compare the SCS curve number and the soil-conservation parameters before and after the work.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "HRU_SLP"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1932",
+  "difficulty": "Medium",
+  "question": "Please analyse the slope, the soil erodibility factor (USLE_K), and the corresponding trend of daily sediment yield of each upstream HRU of the Heidingzi River basin during the wet seasons from 2010 to 2015, with a focus on the erosion response to storm events.",
+  "ground_truth_paths": [
+   {
+    "file": ".HRU",
+    "parameter": "HRU_SLP"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "USLE"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1947",
+  "difficulty": "Medium",
+  "question": "For a flood-impact assessment of the basin, I need the flow-routing parameters of the main channel of each subbasin in the study area, including the Manning's coefficient of the channel (CH_N(2)), the effective hydraulic conductivity (CH_K(2)), and the groundwater baseflow recession constant (ALPHA_BF). Please confirm their current values in the .rte and .gw files, as preprocessing for a numerical flood-routing simulation.",
+  "ground_truth_paths": [
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2127",
+  "difficulty": "Medium",
+  "question": "Please analyse the trends of water yield and sediment yield of the upstream subbasins of the Heidingzi River basin from 2015 to 2018 after firebreaks were introduced; I also want to compare how the USLE support practice factor and the SCS curve number were adjusted.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2148",
+  "difficulty": "Medium",
+  "question": "Please analyse the trends of annual flow and evapotranspiration of the Heidingzi River basin under different climate-change scenarios for the 2015-2020 projection period, focusing on the effect of the SCS curve number (CN2) and the plant-available water capacity (SOL_AWC) on the water balance.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ET"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "ESCO"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2382",
+  "difficulty": "Medium",
+  "question": "To analyse how groundwater recharge in the upstream subbasins responds to storm events, we want to compare the traditional SCS method with the Green-Ampt infiltration method. Please extract the monthly percolation, groundwater recharge, and surface runoff of the area for the wet seasons of the last three years, and confirm the saturated hydraulic conductivity (SOL_K) and available water capacity (SOL_AWC) of each HRU in the current model, for an infiltration sensitivity analysis.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "GW_Q"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_K"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "LAT_TTIME"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2442",
+  "difficulty": "Medium",
+  "question": "Please analyse the daily surface runoff and sediment yield of the terraced HRUs of each subbasin of the Heidingzi River basin during the wet seasons of the last three years, with a focus on the reduction of peak runoff at the subbasin outlets before and after terracing.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SURQ"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2469",
+  "difficulty": "Medium",
+  "question": "Please analyse the monthly trends of daily flow, sediment concentration, and total nitrogen load at the outlet of the main channel during the growing seasons from 2018 to 2021, after contour strip cropping was introduced on the HRUs of the upstream subbasins of a typical small catchment, focusing on how much the measure reduces sediment transport and non-point-source nitrogen pollution.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "SED_OUT"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "WYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0004",
+  "difficulty": "Hard",
+  "question": "To demonstrate the effect of a policy that phases out large-scale livestock farms in the basin for environmental reasons, please extract the key water-environment indicators for review; I would also like to know whether percolation on the cropland HRUs has improved.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ORGN"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ORGP"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "GW_Q"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0100",
+  "difficulty": "Hard",
+  "question": "To complete a full uncertainty analysis of an agricultural basin, we need to: (1) use PEST for a sensitivity analysis of the total nitrogen and total phosphorus outputs and identify the most sensitive input parameters; (2) perform a global uncertainty analysis with the Sobol method; (3) compare the nitrogen and phosphorus fluxes at the outlets of the upstream subbasins between the wet and dry seasons of the last five years. Please list the input-file parameters to adjust (including CN2 and USLE_P in the management file, ALPHA_BF and GW_DELAY in the groundwater file, CH_N(2) and CH_K(2) in the channel file, and SOL_AWC in the soil file) and the output-file variables to export.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0103",
+  "difficulty": "Hard",
+  "question": "For a comprehensive assessment of the water-environment functions of the basin: (1) perform a global sensitivity analysis of total nitrogen and total phosphorus yields and identify the most sensitive input parameters; (2) compare nitrogen and phosphorus fluxes at the outlet of the main channel between wet and dry seasons of the last three years; (3) assess how grassed waterways and filter strips reduce non-point-source pollution. Please list the input parameters to adjust (management, groundwater, channel, and soil files) and the output variables to export.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "FILTERW"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0157",
+  "difficulty": "Hard",
+  "question": "To assess the combined effect of hillslope runoff-interception works on the flow regime and sediment transport of the channel, we need to: (1) obtain the SCS curve number, the soil erodibility factor, and the slope-length and slope parameters of each HRU, to build a simulation scenario for the works; (2) extract the change in hillslope runoff and sediment yield at the subbasin level before and after the works; (3) obtain daily mean flow, sediment transport, and sediment transport capacity at the channel outlet, to compare the trend of channel erosion and deposition; (4) extract the hydraulic parameters of the downstream channel (Manning's coefficient and channel hydraulic conductivity), to analyse changes in its self-purification capacity. Please combine these into a complete set of parameters for assessing the works.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "SLSOIL"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "HRU_SLP"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "SED_OUT"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0487",
+  "difficulty": "Hard",
+  "question": "To assess the after-effects of burning on the hydrology and water quality of the basin, a multi-parameter analysis is needed: first, extract the change of the SCS curve number (CN2) before and after burning and the soil erodibility factor (USLE_K) of each HRU; second, analyse the response of percolation (PERC) and groundwater recharge (GW_Q) of each subbasin; third, obtain the monthly total nitrogen load (TOTNkg) and total phosphorus load (TOTPkg) at the outlet of the main channel; fourth, compare the nitrogen and phosphorus mineralisation rate coefficients (AI1, AI2) and the settling rate (P_N) in the water-quality database, to assess changes in nutrient cycling.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "GW_Q"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": ".WWQ",
+    "parameter": "AI1"
+   },
+   {
+    "file": ".WWQ",
+    "parameter": "AI2"
+   },
+   {
+    "file": ".WWQ",
+    "parameter": "P_N"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0568",
+  "difficulty": "Hard",
+  "question": "We are refining the management of the basin and need to restructure the existing subbasin-based model into a grid-cell configuration. Please provide: (1) the Manning's coefficient (CH_N) and channel hydraulic conductivity (CH_K) of the main channel of each subbasin; (2) the soil erodibility factor (USLE_K) and the biological mixing coefficient (BIOMIX) of each HRU; (3) an analysis of how much a grid-cell configuration could improve the accuracy of the hydrological simulation.",
+  "ground_truth_paths": [
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "GW_Q"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0658",
+  "difficulty": "Hard",
+  "question": "To verify the applicability of the Green-Ampt infiltration model in the calibration area and perform a parameter sensitivity analysis, we need to: (1) extract and compare the runoff depth and infiltration at the subbasin level before and after calibration; (2) check the Green-Ampt-related parameters in the soil input file (available water capacity, saturated hydraulic conductivity, soil layer depth, etc.); (3) if the model performs poorly, adjust the SCS curve number CN2 in the management file and the baseflow recession constant and delay time in the groundwater file, to improve the infiltration simulation. Please give a complete list of the parameters to adjust.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "PERC"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "GW_Q"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_K"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_Z"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0814",
+  "difficulty": "Hard",
+  "question": "For a demonstration project on non-point-source pollution control in a small agricultural catchment, we need to assess the following combined measures: adjusting the cropping structure (switching to deep-rooted crops to increase biodiversity), optimising fertilisation (lower rates and a different ratio of organic to inorganic fertiliser), installing ecological interception strips (filter strip width and vegetated buffer settings), and strengthening groundwater management (adjusting the revap coefficient of shallow groundwater). Please extract soil loss, nutrient loads, crop biomass, and percolation of each HRU before and after the project, and export the USLE support practice factor in the management files, the nitrogen and phosphorus fractions in the fertiliser database, and the revap parameters in the groundwater file, as a complete parameter basis for the evaluation report.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "FILTERW"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_REVAP"
+   },
+   {
+    "file": ".GW",
+    "parameter": "REVAPMN"
+   },
+   {
+    "file": "FERT.DAT",
+    "parameter": "FMINN"
+   },
+   {
+    "file": "FERT.DAT",
+    "parameter": "FORGN"
+   },
+   {
+    "file": "FERT.DAT",
+    "parameter": "FMINP"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0865",
+  "difficulty": "Hard",
+  "question": "To assess adaptive water-resources management under climate change, we need to analyse: (1) the adjustment range of the canopy interception parameter and the snowmelt temperature threshold at the grid-cell scale under the RCP4.5 and RCP8.5 emission scenarios; (2) changes in the proportions of groundwater recharge, percolation, and surface runoff in different subbasins during the projection period; (3) the effect of the rain-gauge density in the weather-input scheme on the accuracy of spatial precipitation interpolation; (4) the response of the SCS curve number and initial-abstraction parameters of each HRU to the actual runoff generation under future scenarios; (5) the potential contribution of changes in the clay content and organic carbon content in the soil database to the sorption and transport of nitrogen and phosphorus.",
+  "ground_truth_paths": [
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "CANMX"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "ESCO"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_CBN"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "CLAY"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "GW_Q"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0922",
+  "difficulty": "Hard",
+  "question": "From the perspective of integrated basin management under climate change, assess the combined effect of the Grain-for-Green programme (returning farmland to forest and grassland) in the Heidingzi River basin on the reduction of non-point-source pollution and on the flow and water-quality regime of the main channel. Please extract the slope and hillslope length in the .hru file of the project area, the baseflow recession constant (ALPHA_BF) and delay time (GW_DELAY) in the .gw file, and the time series of sediment yield (SYLD), total nitrogen and phosphorus fluxes (TOTNkg/TOTPkg), dissolved oxygen in the channel (DISOXout), biochemical oxygen demand (BODout), and carbon-related indicators (CBODout) of each subbasin before and after the project, and confirm the inorganic nitrogen (FMINN), organic nitrogen (FORGN), and inorganic phosphorus (FMINP) fractions in the FERT.DAT database.",
+  "ground_truth_paths": [
+   {
+    "file": ".HRU",
+    "parameter": "HRU_SLP"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "SLSOIL"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": "FERT.DAT",
+    "parameter": "FMINN"
+   },
+   {
+    "file": "FERT.DAT",
+    "parameter": "FORGN"
+   },
+   {
+    "file": "FERT.DAT",
+    "parameter": "FMINP"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0943",
+  "difficulty": "Hard",
+  "question": "For a basin in the middle reaches of the Yellow River, we need a comprehensive assessment of water-security risks under future climate-change scenarios. Please extract the key sensitive model parameters that control runoff generation and routing in the basin (water movement in the unsaturated zone, groundwater exchange, etc.), and analyse, together with the interannual trends of observed flow at the basin outlet and of the groundwater level over the last fifteen years, how strongly climate variability may disturb the regional water cycle.",
+  "ground_truth_paths": [
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_REVAP"
+   },
+   {
+    "file": ".GW",
+    "parameter": "REVAPMN"
+   },
+   {
+    "file": ".GW",
+    "parameter": "RCHRG_DP"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "ESCO"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "EPCO"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_ZMX"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "GW_Q"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_0967",
+  "difficulty": "Hard",
+  "question": "To assess the long-term effect of increasingly frequent forest fires on water resources under climate change, we need to: (1) identify the key hydrological parameters affected by fire through a sensitivity analysis and extract the time series of runoff depth, sediment yield, and nutrient losses of each subbasin over the last ten years; (2) compare infiltration capacity, groundwater recharge, and channel routing parameters before and after fire, focusing on the SCS curve number, the effective soil hydraulic conductivity, and the channel Manning's coefficient; (3) build a framework for assessing the hydrological response under fire scenarios to support water-resources management.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_K"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1105",
+  "difficulty": "Hard",
+  "question": "To assess the ecological effect of a cropland-to-forest conservation project in a small agricultural catchment, we need to compare key outputs before and after the project, such as runoff depth and sediment load of the subbasins and water-quality concentrations at the outlet, and retrieve the historical settings of the input parameters related to soil and water conservation (for example the SCS curve number, the USLE slope-length factor, the soil erodibility factor, and the available water capacity), so as to link conservation measures, hydrological response, and water-quality improvement in a quantitative assessment of the project benefits and its further management.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1198",
+  "difficulty": "Hard",
+  "question": "To assess the impact of climate change on the water cycle and water quality of the Heidingzi River basin, we need to: (1) extract the trend of monthly potential evapotranspiration of the basin over the last ten years and analyse its effect on the water balance; (2) compare the interannual change of nitrogen and phosphorus loads at the outlet of the main channel between periods; (3) analyse how changes in management (such as crop rotation and the improvement of sloping farmland) affect runoff generation and nutrient losses; (4) assess adaptive management under climate-change scenarios together with soil texture parameters, groundwater revap parameters, and channel routing parameters.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "PET"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "CLAY"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_REVAP"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1258",
+  "difficulty": "Hard",
+  "question": "To assess how strongly future climate change may disturb the aquatic ecosystem of the basin, please extract the following for a multi-scenario simulation: (1) daily, monthly, and annual flow and nutrient export at the outlet of the main channel over the last ten years; (2) water yield and groundwater recharge of each subbasin; (3) the baseflow recession constant and the delay time that describe groundwater processes; (4) if the scenarios involve changes in management, the SCS curve number of each HRU. Please provide this list of parameters for a sensitivity analysis.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "GW_Q"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1264",
+  "difficulty": "Hard",
+  "question": "To demonstrate the effect of a conservation tillage policy (reduced and no tillage) on agricultural non-point-source pollution in an irrigation district, we need to compare, before and after its introduction: (1) crop yield, above-ground biomass, and root biomass of each cropland HRU; (2) organic carbon storage in the topsoil and available water capacity; (3) surface runoff, lateral flow, groundwater recharge, and nitrogen and phosphorus loads; (4) recommendations for adjusting key parameters such as the SCS curve number, the soil evaporation compensation factor, and the plant uptake compensation factor. Please give a complete list of parameters to support the policy evaluation report.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIO_MIN"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "ESCO"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "EPCO"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "YLD"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1357",
+  "difficulty": "Hard",
+  "question": "To assess the uncertainty of the hydrological response to an ecological restoration project in the upper Heidingzi River basin under climate-change scenarios and to calibrate the model automatically, a multi-objective analysis is needed: (1) identify the key sensitive parameters for surface runoff, groundwater, and evapotranspiration and compare their responses under the RCP4.5 and RCP8.5 scenarios; (2) calibrate the monthly flow and total nitrogen load at the basin outlet automatically with PEST or SWAT-CUP and extract the optimal parameter set; (3) assess the predictive uncertainty of the calibrated model in the validation period (2020-2022); (4) analyse the long-term effect of the restoration project on sediment yield and sediment transport, using the soil erodibility factor (USLE_K) and the vegetation cover and management factor (BIOMIX) of the hillslope HRUs. Please provide a sensitivity analysis report, the calibration results, and an uncertainty assessment.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "ESCO"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1519",
+  "difficulty": "Hard",
+  "question": "To assess how climate change disturbs the water cycle of the basin, a parameter sensitivity analysis is needed to identify the key controls. Please extract: (1) the available water capacity (SOL_AWC) and saturated hydraulic conductivity (SOL_K) of the soil layers, to assess how sensitively the water storage of the unsaturated zone responds to climate variability; (2) the revap coefficient of shallow groundwater (GW_REVAP) and the groundwater delay time (GW_DELAY) in the groundwater file, to analyse the response of groundwater recharge to extreme precipitation; (3) the Manning's coefficient (CH_N(2)) and effective hydraulic conductivity (CH_K(2)) in the channel file, to judge how strongly channel storage controls low flows. Please combine these input parameters with FLOW_OUT in OUTPUT.RCH and WYLD in OUTPUT.SUB in a sensitivity matrix, as a quantitative basis for adaptive water-resources management.",
+  "ground_truth_paths": [
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_K"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_REVAP"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1564",
+  "difficulty": "Hard",
+  "question": "To assess the combined effect of an ecological restoration project in a mountain channel on the flow regime of the basin, we need a multi-dimensional comparison of the flow, flood peaks, and sediment transport of each reach before and after the channel works, taking into account the permeability of riparian buffer strips, the pollutant retention of vegetated filter strips, and the delayed groundwater response, as a scientific basis for improving the restoration plan.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "FILTERW"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1615",
+  "difficulty": "Hard",
+  "question": "A basin plans prescribed burning to reduce wildfire risk. Please assess: (1) the adjustment range of the SCS curve number of the HRUs after the burn operation and the immediate response of surface runoff; (2) the long-term effect on the regional water balance of the combined change in the infiltration of irrigation return flow and the groundwater delay time when the burned area is irrigated; (3) the trends of flow, sediment yield, and water-quality indicators (TN, TP) at the subbasin outlets in the wet and dry seasons over ten years before and after burning. Please extract CN2, IRR_MX, and USLE_P in the management file, GW_DELAY and ALPHA_BF in the groundwater file, and the corresponding output variables.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "IRR_MX"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_REVAP"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1696",
+  "difficulty": "Hard",
+  "question": "To support land and water management of an agricultural basin under a warming scenario, we need to assess: (1) the interannual trend of potential evapotranspiration in the wet and dry seasons over the last ten years and its weight in the water balance of the basin; (2) the change in reference crop evapotranspiration computed with the Penman-Monteith equation under a scenario with 20% higher wind speed; (3) the change in sediment yield, nitrogen and phosphorus load reduction, and percolation of each HRU before and after contouring and filter strips were introduced. Please extract the relevant outputs and input parameters for the subsequent scenario simulation.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "PET"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "FILTERW"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1744",
+  "difficulty": "Hard",
+  "question": "To demonstrate the effect of a conservation system introduced in stages since 2010 in a typical agricultural basin (contouring, grassed waterways, filter strips) together with an optimised continuous fertilisation scheme, please extract from the model database: (1) the management-operation parameters of the conservation measures in each stage and the topsoil erosion factor; (2) USLE_K and the biological mixing index in the soil database; (3) the fertiliser parameters of the optimised continuous fertilisation scheme; (4) the multi-year series of surface runoff, sediment yield, and groundwater recharge of the subbasins; (5) total nitrogen and total phosphorus loads at the outlet of the main channel. Please use these indicators to assess the reduction of agricultural non-point-source pollution and the improvement of the downstream water-environment capacity.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "FILTERW"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "USLE_K"
+   },
+   {
+    "file": "FERT.DAT",
+    "parameter": "FMINN"
+   },
+   {
+    "file": "FERT.DAT",
+    "parameter": "FMINP"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "GW_Q"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_1753",
+  "difficulty": "Hard",
+  "question": "To demonstrate the effectiveness of the Grain-for-Green programme for non-point-source pollution control in a hilly area, please extract from the model configuration: (1) the updated land-use parameters of each HRU (CN2, slope-length factor, vegetation cover and management factor); (2) the leaching coefficients of soluble phosphorus and potassium in the soil; (3) the groundwater delay time and baseflow alpha factor. Also extract the sediment yield, runoff depth, total nitrogen and phosphorus loads, and dissolved oxygen concentration at the subbasin outlets for five years before and after the project, to assess the improvement of the carrying capacity of the water environment from both model inputs and outputs.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "HRU_SLP"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2017",
+  "difficulty": "Hard",
+  "question": "An agricultural basin in northern China plans a medium- to long-term assessment of the water environment under climate change, comparing a 1990-2020 baseline with a 2031-2060 projection scenario. Please help prepare the data in three respects: (1) extract the mean annual flow, sediment yield, and total nitrogen and phosphorus fluxes of the subbasins for the baseline and projection periods, to assess the long-term disturbance of water, sediment, and nutrients by climate change; (2) check the support practice factor (USLE_P) and SCS runoff curve number in the existing agricultural management scheme and analyse their sensitivity and the need to adjust them under climate change; (3) assess the potential effect of warming on regional groundwater recharge and river baseflow using the groundwater response parameters, as a scientific basis for adaptive management.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "REVAPMN"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2122",
+  "difficulty": "Hard",
+  "question": "To support a review of ecological restoration in a basin in the hilly Loess Plateau, we need to assess whether, during the wet seasons of the last three years after the Grain-for-Green programme with accompanying filter strips, the SCS curve number and the USLE cover and management factor of each HRU decreased significantly, whether the organic nitrogen load of each subbasin and the nitrogen and phosphorus fluxes at the channel outlet decreased clearly, and whether groundwater recharge recovered.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ORGN"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2161",
+  "difficulty": "Hard",
+  "question": "An ecologically fragile basin plans a combined management project of returning farmland to forest and grassland with automated precision fertilisation, and the long-term effect on the regional water cycle and water quality needs to be assessed. Please extract the following for the feasibility study: (1) the change of surface cover (BIOMIX), filter strip width (FILTERW), and the USLE support practice factor of each subbasin after forest and grass restoration; (2) the change in percolation, groundwater recharge, and the baseflow share of the agricultural HRUs in the growing season before and after the project; (3) the interannual reduction trend of total nitrogen and total phosphorus at the outlet of the main channel after the project.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "BIOMIX"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "FILTERW"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTPkg"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2248",
+  "difficulty": "Hard",
+  "question": "Under the RCP8.5 climate-change scenario, assess the hydrological response and erosion control of large-scale terracing in the Heidingzi River basin over the next thirty years. The analysis should project the change in mean monthly flow at the subbasin outlets in the wet and dry seasons, the spatial and temporal distribution of percolation of each HRU, the effect of more frequent extreme precipitation on the erosion risk of the terraces, and the reduction of the mean annual sediment load of the basin achieved by adjusting the slope-length factor (LSL) and the USLE_P factor for terracing. Please also output the Manning's coefficient and the water retention coefficient of the main channel, to assess how terraces indirectly reduce channel-bed scour.",
+  "ground_truth_paths": [
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "GW_Q"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "HRU_SLP"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2437",
+  "difficulty": "Hard",
+  "question": "To assess the combined impact of climate change on the hydrological processes of the basin, we need to analyse the coupled response of the water balance to the channel routing parameters, soil infiltration parameters, and groundwater recharge parameters in the subbasin configuration, and compare the flow regime in the wet and dry seasons of the last five years.",
+  "ground_truth_paths": [
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_K"
+   },
+   {
+    "file": ".SOL",
+    "parameter": "SOL_AWC"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "GW_Q"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2467",
+  "difficulty": "Hard",
+  "question": "To assess the hydrological and water-quality response after sloping farmland was converted to terraces in an agricultural basin upstream of a reservoir, we need to extract from both the model configuration and the simulation results: (1) the current SCS curve number, land management coefficient, and soil evaporation compensation factor of each HRU; (2) the baseflow recession constant and delay time of the aquifer; (3) the Manning's coefficient and bed hydraulic conductivity of the main channel; (4) the change in annual flow, sediment load, and total nitrogen flux at the outlet of the main channel after the work. Please provide the data from both the input and the output files of the model.",
+  "ground_truth_paths": [
+   {
+    "file": ".MGT",
+    "parameter": "CN2"
+   },
+   {
+    "file": ".MGT",
+    "parameter": "USLE_P"
+   },
+   {
+    "file": ".HRU",
+    "parameter": "ESCO"
+   },
+   {
+    "file": ".GW",
+    "parameter": "ALPHA_BF"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_N(2)"
+   },
+   {
+    "file": ".RTE",
+    "parameter": "CH_K(2)"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "FLOW_OUT"
+   },
+   {
+    "file": "OUTPUT.RCH",
+    "parameter": "TOTNkg"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "SYLD"
+   }
+  ]
+ },
+ {
+  "query_id": "Q_2476",
+  "difficulty": "Hard",
+  "question": "To assess the water-balance response at the basin scale and support future climate-change scenario simulations, I need: (1) the current settings of the soil evaporation compensation factor (ESCO) of each HRU and the groundwater revap coefficient (GW_REVAP); (2) the multi-year mean monthly values of water yield, actual evapotranspiration, groundwater contribution to streamflow, and percolation at the outlet of each subbasin. Please provide a complete list of water-balance parameters for a sensitivity analysis of the model.",
+  "ground_truth_paths": [
+   {
+    "file": ".HRU",
+    "parameter": "ESCO"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_REVAP"
+   },
+   {
+    "file": ".GW",
+    "parameter": "REVAPMN"
+   },
+   {
+    "file": ".GW",
+    "parameter": "GW_DELAY"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "WYLD"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "ET"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "GW_Q"
+   },
+   {
+    "file": "OUTPUT.SUB",
+    "parameter": "PERC"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "ET"
+   },
+   {
+    "file": "OUTPUT.HRU",
+    "parameter": "PERC"
+   }
+  ]
+ }
+]

@@ -1,7 +1,7 @@
 {
   "title": "SWATKG-RAG: knowledge-graph-constrained question answering for SWAT model files and parameters",
   "upload_type": "software",
-  "description": "Code for the paper 'Mitigating Hallucinations in Large Language Models for SWAT Model Parameter Understanding through Knowledge Graph Constraints'. It contains knowledge graph construction and curation, sparse, dense, and symbolic retrieval of file-conditioned parameter entities, the text-retrieval baseline, the LLM experiment runners, evaluation, audits, and the scripts that produce the tables and figures of the paper. Data and model outputs are not included.",
+  "description": "Code for the paper 'Mitigating Hallucinations in Large Language Models for SWAT Model Parameter Understanding through Knowledge Graph Constraints'. It contains knowledge graph construction and curation, sparse, dense, and symbolic retrieval of file-conditioned parameter entities, the text-retrieval baseline, the LLM experiment runners, evaluation, audits, and the scripts that produce the tables and figures of the paper. The data folder contains the curated SWAT knowledge graph and a sample of 90 benchmark questions (30 per difficulty level) with their gold-standard answers; the complete benchmark and the model outputs are not included.",
   "creators": [
     {
       "name": "Yan, Cheng",
@@ -44,5 +44,5 @@
     "hallucination",
     "retrieval-augmented generation"
   ],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

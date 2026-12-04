@@ -1,9 +1,9 @@
-# data and results are not part of this repository
+# local data and results (the public data are in data/)
 dataset/
 output/
 models/
 rag/index/
-swat_kg.json
+/swat_kg.json
 *.json.bak
 # environment
 .env

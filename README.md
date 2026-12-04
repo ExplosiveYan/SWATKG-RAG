@@ -1,12 +1,12 @@
 # SWATKG-RAG
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24806833.svg)](https://doi.org/10.5281/zenodo.24806833)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24806832.svg)](https://doi.org/10.5281/zenodo.24806832)
 
 Code for the paper *Mitigating Hallucinations in Large Language Models for SWAT Model Parameter Understanding through Knowledge Graph Constraints* (submitted to *Scientific Reports*).
 
 SWATKG-RAG answers questions about the Soil and Water Assessment Tool (SWAT) by predicting sets of file–parameter pairs. It extracts a knowledge graph of SWAT files, parameters, and scenarios from the SWAT input/output documentation, retrieves file-conditioned parameter entities from the graph with sparse, dense, and symbolic matching, restricts a large language model (LLM) to selecting among these candidates, and validates the predicted pairs against the graph.
 
-This repository contains **code only**. It starts from the LLM-extracted knowledge graph (`swat_kg.json`); the LLM extraction step itself is not part of this release. The knowledge graph, the question-answering benchmark, the audit sheets, and the model outputs are not included (see [Data](#data)).
+This repository contains the code and, in [`data/`](data/), the curated knowledge graph and a sample of 90 benchmark questions with their gold-standard answers. The code starts from the LLM-extracted knowledge graph (`swat_kg.json`); the LLM extraction step itself is not part of this release. The complete benchmark, the audit sheets, and the model outputs will be made public upon acceptance of the paper (see [Data](#data)).
 
 ## Repository structure
 
@@ -49,11 +49,11 @@ export GROUP_API_USERNAME=...
 
 ## Data
 
-The data files are not part of this repository. They are available from the corresponding author on reasonable request. The scripts expect the following layout:
+The folder [`data/`](data/) contains the curated knowledge graph used in all experiments and a sample of 90 benchmark questions (30 per difficulty level); see [`data/README.md`](data/README.md). The complete benchmark, the audit sheets of the graph, and the complete model outputs will be made public upon acceptance of the paper; until then, they are available from the corresponding author on reasonable request. The scripts expect the following layout:
 
 | Path | Content |
 |---|---|
-| `dataset/SWAT输入输出手册.md` | SWAT Input/Output File Documentation, Version 2009 (Chinese edition), converted to Markdown. The documentation is published by its copyright holders and is not redistributed. |
+| `dataset/SWAT输入输出手册.md` | SWAT Input/Output File Documentation, Version 2009, converted to Markdown. The documentation is published by its copyright holders and is not redistributed. |
 | `swat_kg.json` | Knowledge graph extracted by the LLM (before curation) |
 | `dataset/swat_qa_dataset_backup.json` | Verified source answers of the benchmark |
 | `dataset/revision/swat_kg_v2.json` | Curated knowledge graph used in all experiments (created by `scripts/build_kg_v2.py`) |

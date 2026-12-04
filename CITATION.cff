@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "SWATKG-RAG: knowledge-graph-constrained question answering for SWAT model files and parameters"
-version: 1.0.0
+version: 1.1.0
 license: MIT
 type: software
 authors:
