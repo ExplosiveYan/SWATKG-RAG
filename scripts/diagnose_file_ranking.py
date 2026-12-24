@@ -10,7 +10,7 @@ from swat_qa.text import normalize_param_code
 model = Path(os.environ.get("SWAT_EMBED_MODEL_PATH", "models/Qwen3-Embedding-0.6B"))
 P = SWATQAPredictor(kg_path=Path("dataset/revision/swat_kg_v2.json"), index_dir=Path("dataset/revision/kg_index"), embed_model_path=model, retrieval_backend="dense")
 V = P.views
-samples = json.loads(Path("dataset/revision/swat_qa_golden_v2.json").read_text(encoding="utf-8"))
+samples = json.loads(Path("dataset/revision/swat_qa_golden_v3.json").read_text(encoding="utf-8"))
 cache = Path("output/experiment/revision/query_vectors.npz")
 if cache.exists():
     QV = np.load(cache)["v"]

@@ -12,7 +12,7 @@ from swat_qa.retrieval import SWATQAPredictor
 from swat_qa.text import normalize_param_code, tokenize_text
 
 KG = Path("dataset/revision/swat_kg_v2.json"); IDX = Path("dataset/revision/kg_index"); OUT = Path("dataset/revision/ablation")
-samples = json.loads(Path("dataset/revision/swat_qa_golden_v2.json").read_text(encoding="utf-8"))
+samples = json.loads(Path("dataset/revision/swat_qa_golden_v3.json").read_text(encoding="utf-8"))
 QV = {s["nl_query"]: v for s, v in zip(samples, np.load("output/experiment/revision/query_vectors.npz")["v"])}
 
 def predictor(backend="dense"):

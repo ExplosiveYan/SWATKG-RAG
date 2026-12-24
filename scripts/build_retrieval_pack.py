@@ -32,7 +32,7 @@ def main() -> None:
     P = SWATQAPredictor(kg_path=Path("dataset/revision/swat_kg_v2.json"), index_dir=Path("dataset/revision/kg_index"),
                         embed_model_path=model, retrieval_backend="dense")
     V = P.views
-    samples = json.loads(Path("dataset/revision/swat_qa_golden_v2.json").read_text(encoding="utf-8"))
+    samples = json.loads(Path("dataset/revision/swat_qa_golden_v3.json").read_text(encoding="utf-8"))
     qv_path = Path("output/experiment/revision/query_vectors.npz")
     if qv_path.exists():
         QV = np.load(qv_path)["v"]

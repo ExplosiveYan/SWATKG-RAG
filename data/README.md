@@ -7,7 +7,7 @@ This folder contains the public part of the data of the paper *Mitigating Halluc
 | `swat_kg.json` | The curated SWAT knowledge graph used in all experiments (revision v2) |
 | `swat_qa_sample90.json` | 90 questions of the benchmark, 30 per difficulty level, with their gold-standard answers |
 
-The complete benchmark (446 questions with development and test labels), the audit sheets of the knowledge graph, and the complete model outputs of all runs will be made public upon acceptance of the paper; until then, they are available from the corresponding author on reasonable request.
+The complete benchmark (437 questions with development and test labels), the audit sheets of the knowledge graph, and the complete model outputs of all runs will be made public upon acceptance of the paper; until then, they are available from the corresponding author on reasonable request.
 
 ## Knowledge graph (`swat_kg.json`)
 
@@ -31,7 +31,7 @@ File names, parameter codes, identifiers, and relations are those used in the ex
 
 ## Benchmark sample (`swat_qa_sample90.json`)
 
-A sample of 30 Easy, 30 Medium, and 30 Hard questions of the benchmark. It includes the three example questions of Table 2 of the paper (`Q_0014`, `Q_AUTO_E3F1FB`, `Q_0103`).
+A sample of 30 Easy, 30 Medium, and 30 Hard questions of the final benchmark (23 from the development subset and 67 from the test set). The answers and part of the questions differ from the sample of release 1.1.0, which this file replaces. It includes the three example questions of Table 2 of the paper (`Q_0014`, `Q_AUTO_E3F1FB`, `Q_0103`).
 
 ```json
 {

@@ -57,14 +57,16 @@ The folder [`data/`](data/) contains the curated knowledge graph used in all exp
 | `swat_kg.json` | Knowledge graph extracted by the LLM (before curation) |
 | `dataset/swat_qa_dataset_backup.json` | Verified source answers of the benchmark |
 | `dataset/revision/swat_kg_v2.json` | Curated knowledge graph used in all experiments (created by `scripts/build_kg_v2.py`) |
-| `dataset/revision/swat_qa_golden_v2.json` | The 446 benchmark questions with gold-standard pairs and development/test labels (created by `scripts/build_gold_v2.py`) |
+| `dataset/revision/swat_qa_golden_v3.json` | The benchmark: 437 questions with gold-standard pairs and labels for the development subset (100) and the test set (337) |
+| `dataset/revision/swat_qa_golden_v2.json` | Questions of the source pool whose gold-standard pairs can be mapped to the graph (created by `scripts/build_gold_v2.py`; the starting point of the benchmark) |
+| `dataset/revision/swat_qa_coverage_v1.json` | The 60 supplementary questions on further files and parameters |
 
 Results are written to `output/experiment/revision/`.
 
 ## Reproducing the experiments
 
 ```bash
-# 1. Curate the extracted graph and rebuild the benchmark against it
+# 1. Curate the extracted graph and map the question pool to it
 python scripts/build_kg_v2.py
 python scripts/build_gold_v2.py
 
@@ -89,16 +91,34 @@ python scripts/build_ablation_evidence.py
 python scripts/run_from_evidence.py --labels <labels> --models <models>
 python scripts/run_revision.py --methods flat,hier --prompt-mode permissive --models <models>
 
-# 6. Evaluation, audits, tables, and figures
+# 6. Structured-table baselines: Table-RAG (records parsed from the variable tables of the
+#    documentation) and Graph-as-rows (the candidates of SWATKG-RAG as plain table rows).
+#    The first call writes the table records and asks for their index; the second builds the evidence.
+python scripts/build_table_baseline.py
+python scripts/build_kg_index.py dataset/revision/manual_table_records.json dataset/revision/manual_table_index
+python scripts/build_table_baseline.py
+python scripts/run_from_evidence.py --labels mantable-n50,kgrows-n50 --models <models> --runs 3 \
+    --out output/experiment/revision/table_runs
+
+# 7. Evaluation on the test questions, audits, tables, and figures
+export EVAL_SPLIT=test                    # omit to evaluate all 437 questions
 python scripts/evaluate_revision.py
 python scripts/evaluate_ablations.py
+python scripts/evaluate_test_split.py     # bootstrap confidence intervals, test set and all questions
+python scripts/reweight_to_pool.py        # results weighted to the difficulty mix of the question pool
+python scripts/evaluate_coverage_set.py   # supplementary questions
+python scripts/analyze_exclusions.py      # questions excluded from the pool
 python scripts/audit_kg_against_manual.py
 python scripts/audit_rejected_v2.py
 python scripts/make_paper_tables.py
 python scripts/plot_revision_figures.py
 ```
 
-The Windows batch files in `scripts/` (`run_main.bat`, `run_variants*.bat`, `run_ablations.bat`, `run_ablate_prompt.bat`, `run_flatn.bat`) are the launchers used for the reported runs. Every LLM call is logged as one JSON line containing the question, the gold answer, the retrieved candidates with their scores, the prompt size, the raw model output, the normalized prediction, and the token usage.
+The evaluation scripts read the benchmark, the run records, and the output folder from the environment variables `EVAL_GOLD`, `EVAL_RUNS`, and `EVAL_OUT` when these are set.
+
+Two rates describe structural errors, and no predicted pair is counted in both. The structural hallucination rate (SHR) is the share of predicted pairs that are not edges of the graph. The out-of-candidate rate (OCR) is the share of predicted pairs that are edges of the graph but were not among the candidates offered to the LLM.
+
+The Windows batch files in `scripts/` (`run_main.bat`, `run_variants*.bat`, `run_ablations.bat`, `run_ablate_prompt.bat`, `run_flatn.bat`, `run_table_*.bat`) are the launchers used for the reported runs. Every LLM call is logged as one JSON line containing the question, the gold answer, the retrieved candidates with their scores, the prompt size, the raw model output, the normalized prediction, and the token usage.
 
 Unit tests:
 
@@ -107,6 +127,18 @@ PYTHONPATH=. python -m unittest discover -s tests
 ```
 
 Some tests read the knowledge graph or the benchmark and fail when the data files are absent.
+
+## Changes
+
+**1.2.0**
+
+- `scripts/evaluate_revision.py`: correction of the out-of-candidate rate (OCR). Versions 1.0.0 and 1.1.0 also counted predicted pairs that are not edges of the graph, so the reported OCR was too high. These pairs belong to the SHR only. No other metric is affected.
+- `data/swat_qa_sample90.json`: updated to the final benchmark. The gold-standard answers of 55 questions and the wording of 6 questions were corrected, and 12 Easy questions that are no longer part of the benchmark were replaced. Please do not use the sample of version 1.1.0.
+- Added the structured-table baselines and the scripts for confidence intervals, the supplementary questions, and the analysis of excluded questions.
+
+**1.1.0** Added the knowledge graph and the 90-question sample.
+
+**1.0.0** First release.
 
 ## Citation
 

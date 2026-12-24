@@ -1,19 +1,21 @@
 """Evaluate the ablation runs (components, budget sweep, prompt order, permissive prompt) and write LaTeX tables.
 Robust to configurations that have not finished yet."""
 from __future__ import annotations
-import json, sys
+import json, os, sys
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, "."); sys.path.insert(0, "scripts")
 import run_revision as rr
 from swat_qa.retrieval import SWATQAPredictor
 
-ABL = Path("output/experiment/revision/ablation_runs"); RUNS = Path("output/experiment/revision/runs")
-OUT = Path("output/experiment/revision/eval"); TAB = Path("Template_for_submissions_to_Scientific_Reports/tables")
+ROOT = Path(os.environ.get("EVAL_RUNS", "output/experiment/revision")); ABL = ROOT / "ablation_runs"; RUNS = ROOT / "runs"
+OUT = Path(os.environ.get("EVAL_OUT", "output/experiment/revision/eval")); TAB = Path(os.environ.get("TAB_OUT", "Template_for_submissions_to_Scientific_Reports/tables"))
+for _d in (OUT, TAB): _d.mkdir(parents=True, exist_ok=True)
 MODELS = [("deepseek-v4-flash", "DeepSeek-V4-Flash"), ("qwen3.6-35b", "Qwen3.6-35B-A3B"), ("qwen3.8-27b-w8a8", "Qwen3.8-27B")]
 V = SWATQAPredictor(kg_path=rr.KG, retrieval_backend="sparse").views
 k2 = lambda x: rr.key_of(V, x["file"], x["parameter"])[:2]
-QIDS = [s["query_id"] for s in json.loads(rr.DATASET.read_text(encoding="utf-8"))]
+_S = [s for s in json.loads(Path(os.environ.get("EVAL_GOLD", str(rr.DATASET))).read_text(encoding="utf-8")) if os.environ.get("EVAL_SPLIT", "all") in ("all", s["split"])]
+QIDS = [s["query_id"] for s in _S]; GOLD = {s["query_id"]: {k2(x) for x in s["ground_truth_paths"]} for s in _S}
 RET = {r["label"]: r for r in json.loads(Path("dataset/revision/ablation/retrieval_level.json").read_text())}
 
 def load(path):
@@ -23,17 +25,17 @@ def load(path):
         try: r = json.loads(line)
         except Exception: continue
         if not r.get("error"): rows[r["query_id"]] = r
-    if len(rows) < len(QIDS): return None  # unfinished
-    a = np.zeros((len(QIDS), 8))
+    if not set(QIDS) <= set(rows): return None  # unfinished
+    a = np.zeros((len(QIDS), 9))
     for i, q in enumerate(QIDS):
-        r = rows[q]; g = {k2(x) for x in r["gold_paths"]}; p = {k2(x) for x in r["predicted_paths"]}; c = {k2(x) for x in r["candidates"]}
+        r = rows[q]; g = GOLD[q]; p = {k2(x) for x in r["predicted_paths"]}; c = {k2(x) for x in r["candidates"]}
         u = r.get("usage") or {}
-        a[i] = [len(g & p), len(p), len(g), g == p, sum(k not in V.parameters for k in p), sum(k in V.parameters and k not in c for k in p), len(g & c), (u.get("prompt_tokens") or 0) + (u.get("completion_tokens") or 0)]
+        a[i] = [len(g & p), len(p), len(g), g == p, sum(k not in V.parameters for k in p), sum(k in V.parameters and k not in c for k in p), len(g & c), (u.get("prompt_tokens") or 0) + (u.get("completion_tokens") or 0), len({f for f, _ in c})]
     return a
 
 def m(a):
     s = a.sum(0); P = s[0] / max(s[1], 1); R = s[0] / max(s[2], 1)
-    return dict(P=P, R=R, F1=2 * P * R / (P + R) if P + R else 0.0, EM=a[:, 3].mean(), SHR=s[4] / max(s[1], 1), OCR=s[5] / max(s[1], 1), CandR=s[6] / s[2], tok=a[:, 7].mean(), pred=s[1] / len(a))
+    return dict(P=P, R=R, F1=2 * P * R / (P + R) if P + R else 0.0, EM=a[:, 3].mean(), SHR=s[4] / max(s[1], 1), OCR=s[5] / max(s[1], 1), CandR=s[6] / s[2], tok=a[:, 7].mean(), pred=s[1] / len(a), files=a[:, 8].mean())
 
 rng = np.random.default_rng(7); B = rng.integers(0, len(QIDS), size=(2000, len(QIDS)))
 def boot(a, b, key="F1"):
@@ -53,7 +55,7 @@ for lab, name in comp:
     arrs = {mk: load(ABL / f"entity__{rr.slug(mk)}__{lab}-strict__r1.jsonl") for mk, _ in MODELS}
     refs = {mk: load(ABL / f"entity__{rr.slug(mk)}__full-n50-strict__r1.jsonl") for mk, _ in MODELS}
     res[lab] = {mk: ({k: round(float(v), 4) for k, v in m(a).items()} | ({"dF1_vs_full": [round(float(x), 4) for x in boot(a, refs[mk])], "dEM_vs_full": [round(float(x), 4) for x in boot(a, refs[mk], "EM")], "dP_vs_full": [round(float(x), 4) for x in boot(a, refs[mk], "P")], "dR_vs_full": [round(float(x), 4) for x in boot(a, refs[mk], "R")]} if refs[mk] is not None and lab != "full-n50" else {})) for mk, a in arrs.items() if a is not None}
-    L.append(f"{name} & {RET[lab]['candidate_recall']:.4f} & " + " & ".join(cell(arrs[mk], refs[mk]) for mk, _ in MODELS) + " \\\\")
+    L.append(f"{name} & {m(arrs[MODELS[0][0]])['CandR']:.4f} & " + " & ".join(cell(arrs[mk], refs[mk]) for mk, _ in MODELS) + " \\\\")
     if lab in ("full-n50", "noexpansion-n50", "denseonly-n50"): L.append("\\midrule")
 L += ["\\bottomrule", "\\end{tabular}"]; (TAB / "components.tex").write_text("\n".join(L) + "\n")
 
@@ -63,7 +65,7 @@ for n in (10, 20, 30, 50, 80, 100):
     lab = f"full-n{n}"; arrs = {mk: load(ABL / f"entity__{rr.slug(mk)}__{lab}-strict__r1.jsonl") for mk, _ in MODELS}
     refs = {mk: load(ABL / f"entity__{rr.slug(mk)}__full-n50-strict__r1.jsonl") for mk, _ in MODELS}
     res[lab] = {mk: ({k: round(float(v), 4) for k, v in m(a).items()} | ({"dF1_vs_n50": [round(float(x), 4) for x in boot(a, refs[mk])]} if n != 50 and refs[mk] is not None else {})) for mk, a in arrs.items() if a is not None}
-    L.append(f"{n} & {RET[lab]['candidate_recall']:.4f} & {RET[lab]['avg_files']:.1f} & " + " & ".join(cell(arrs[mk], refs[mk] if n != 50 else None) + f" ({m(arrs[mk])['P']:.2f}/{m(arrs[mk])['R']:.2f})" if arrs[mk] is not None else "--" for mk, _ in MODELS) + " \\\\")
+    L.append(f"{n} & {m(arrs[MODELS[0][0]])['CandR']:.4f} & {m(arrs[MODELS[0][0]])['files']:.1f} & " + " & ".join(cell(arrs[mk], refs[mk] if n != 50 else None) + f" ({m(arrs[mk])['P']:.2f}/{m(arrs[mk])['R']:.2f})" if arrs[mk] is not None else "--" for mk, _ in MODELS) + " \\\\")
 L += ["\\bottomrule", "\\end{tabular}"]; (TAB / "budget.tex").write_text("\n".join(L) + "\n")
 
 # ---------- prompt mode (run 1 of strict vs permissive)

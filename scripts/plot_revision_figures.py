@@ -1,6 +1,6 @@
-"""Figures of the revised manuscript, drawn from output/experiment/revision/eval/evaluation.json."""
+"""Figures of the revised manuscript, drawn from EVAL_OUT/evaluation.json (default: output/experiment/revision/eval)."""
 from __future__ import annotations
-import json
+import json, os
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -8,10 +8,10 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 import numpy as np
 
-EV = json.loads(Path("output/experiment/revision/eval/evaluation.json").read_text(encoding="utf-8"))
-PIC = Path("Template_for_submissions_to_Scientific_Reports/pic")
+EV = json.loads((Path(os.environ.get("EVAL_OUT", "output/experiment/revision/eval")) / "evaluation.json").read_text(encoding="utf-8"))
+PIC = Path("Template_for_submissions_to_Scientific_Reports/pic"); PIC.mkdir(parents=True, exist_ok=True)
 MODELS = [("deepseek-v4-flash", "DeepSeek-V4-Flash"), ("qwen3.6-35b", "Qwen3.6-35B-A3B"), ("qwen3.8-27b-w8a8", "Qwen3.8-27B")]
-METHODS = [("llm_only", "LLM-only"), ("text_rag", "Text-RAG"), ("flat", "SWATKG-RAG"), ("hier", "SWATKG-RAG-H")]
+METHODS = [("llm_only", "LLM-only"), ("text_rag", "Text-RAG"), ("flat", "SWATKG-RAG"), ("router", "SWATKG-RAG-R")]
 INK, INK2, MUTED, GRID, AXIS, SURF = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7", "#ffffff"
 TYPES = [("SHR_file", "Nonexistent file", "#2a78d6"), ("SHR_param", "Nonexistent parameter", "#eb6834"), ("SHR_assoc", "Incorrect file–parameter association", "#1baf7a")]
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": AXIS, "axes.labelcolor": INK2, "xtick.color": MUTED, "ytick.color": INK2,
@@ -46,7 +46,7 @@ def difficulty_heatmap():
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 4.3), sharey=True)
     for ax, (metric, title) in zip(axes, [("F1", "Pair-level F1"), ("EM", "Exact Match")]):
         M = np.array([[EV["by_group"][f"{k}|{m}"][c][metric] for c in cols] for m, _, k, _ in rows])
-        im = ax.imshow(M, cmap=cmap, vmin=0, vmax=0.8, aspect="auto")
+        im = ax.imshow(M, cmap=cmap, vmin=0, vmax=0.9, aspect="auto")
         for i in range(M.shape[0]):
             for j in range(M.shape[1]):
                 ax.text(j, i, f"{M[i, j]:.3f}", ha="center", va="center", fontsize=7.5, color="#ffffff" if M[i, j] > 0.42 else INK)

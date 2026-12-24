@@ -30,7 +30,7 @@ from swat_qa.text import normalize_param_code  # noqa: E402
 _load_dotenv()
 KG = Path("dataset/revision/swat_kg_v2.json")
 IDX = Path("dataset/revision/kg_index")
-DATA = Path("dataset/revision/swat_qa_golden_v2.json")
+DATA = Path("dataset/revision/swat_qa_golden_v3.json")
 OUT = Path("output/experiment/revision/retrieval_diagnosis.json")
 N_BUDGET = 50
 

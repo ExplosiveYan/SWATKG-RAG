@@ -32,7 +32,7 @@ model = Path(os.environ.get("SWAT_EMBED_MODEL_PATH", "models/Qwen3-Embedding-0.6
 P = SWATQAPredictor(kg_path=Path("dataset/revision/swat_kg_v2.json"), index_dir=Path("dataset/revision/kg_index"),
                     embed_model_path=model, retrieval_backend="dense")
 V = P.views
-samples = json.loads(Path("dataset/revision/swat_qa_golden_v2.json").read_text(encoding="utf-8"))
+samples = json.loads(Path("dataset/revision/swat_qa_golden_v3.json").read_text(encoding="utf-8"))
 QV = np.load(REV / "query_vectors.npz")["v"]
 pkeys = list(V.parameters); fnames = list(V.files)
 prow = {P._param_entity_id_to_key[i]: n for n, i in enumerate(P._param_dense_index.ids) if i in P._param_entity_id_to_key}

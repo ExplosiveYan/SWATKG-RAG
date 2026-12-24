@@ -1,12 +1,12 @@
 """Full evaluation of the revision runs (3 runs x 4 methods x 3 models, plus file-layer variants).
 
 Reports, per method/model: micro P/R/F1, exact match, file hit rate, candidate recall, structural
-hallucination rate (Eq. 35) and out-of-candidate rate (Eq. 36) kept separate, sample-level rates,
+hallucination rate (SHR) and out-of-candidate rate (OCR) kept separate, sample-level rates,
 token/latency cost, per-difficulty and dev/test splits, run-to-run mean/std, paired bootstrap CIs
 (questions resampled, counts pooled over runs) and missed-gold attribution.
 """
 from __future__ import annotations
-import csv, json, sys
+import csv, json, os, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 import numpy as np
@@ -14,13 +14,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1])); sys.path.insert(0,
 import run_revision as rr
 from swat_qa.retrieval import SWATQAPredictor
 
-RUNS = Path("output/experiment/revision/runs"); OUT = Path("output/experiment/revision/eval"); OUT.mkdir(parents=True, exist_ok=True)
+ROOT = Path(os.environ.get("EVAL_RUNS", "output/experiment/revision")); RUNS = ROOT / "runs"; OUT = Path(os.environ.get("EVAL_OUT", "output/experiment/revision/eval")); OUT.mkdir(parents=True, exist_ok=True)
 MODELS = ["deepseek-v4-flash", "qwen3.6-35b", "qwen3.8-27b-w8a8"]
-METHODS = ["llm_only", "text_rag", "flat", "hier", "gated", "router", "flatn"]
+METHODS = ["llm_only", "text_rag", "flat", "hier", "gated", "router", "flatn", "mantable", "kgrows"]
+TABLE_RUNS = ROOT / "table_runs"  # structured-table baselines
 V = SWATQAPredictor(kg_path=rr.KG, retrieval_backend="sparse").views
 PARAM_CODES = {k[1] for k in V.parameters}
 k2 = lambda x: rr.key_of(V, x["file"], x["parameter"])[:2]
-samples = json.loads(rr.DATASET.read_text(encoding="utf-8")); QIDS = [s["query_id"] for s in samples]
+samples = json.loads(Path(os.environ.get("EVAL_GOLD", str(rr.DATASET))).read_text(encoding="utf-8"))
+if os.environ.get("EVAL_SPLIT", "all") != "all": samples = [s for s in samples if s["split"] == os.environ["EVAL_SPLIT"]]
+GOLD = {s["query_id"]: {k2(x) for x in s["ground_truth_paths"]} for s in samples}; QIDS = [s["query_id"] for s in samples]
 DIFF = np.array([s["difficulty"] for s in samples]); SPLIT = np.array([s.get("split") for s in samples])
 COLS = ["tp", "pred", "gold", "em", "filehit", "inv_file", "inv_param", "inv_assoc", "ooc", "cand_hit", "ncand", "ptok", "ctok", "lat", "err", "nfiles",
         "f_tp", "f_gold", "tp_gv", "pred_gv", "em_gv", "tp_cv", "pred_cv", "em_cv", "all_inv"]
@@ -46,7 +49,7 @@ def per_q(rows, tag):
         r = rows.get(q)
         if r is None or r.get("error"):
             a[i, C["err"]] = 1; a[i, C["gold"]] = len({k2(x) for x in samples[i]["ground_truth_paths"]}); continue
-        g = {k2(x) for x in r["gold_paths"]}; p = {k2(x) for x in r["predicted_paths"]}
+        g = GOLD[q]; p = {k2(x) for x in r["predicted_paths"]}
         has_c = r["method"] not in ("llm_only", "text_rag"); c = {k2(x) for x in r["candidates"]} if has_c else set()
         shortlisted = {x["file"] for x in r.get("file_scores") or []} | {f for f, _ in c}
         u = r.get("usage") or {}; ru = r.get("router_usage") or {}
@@ -60,7 +63,7 @@ def per_q(rows, tag):
         for k in p:
             cls = classify(k)
             if cls: a[i, C[cls]] += 1; invalid_log[(tag[0], tag[1], cls, k[0], k[1])] += 1
-            if has_c and k not in c: a[i, C["ooc"]] += 1
+            elif has_c and k not in c: a[i, C["ooc"]] += 1  # OCR: valid graph edge outside the candidate set; invalid pairs belong to the SHR only
         a[i, C["cand_hit"]] = len(g & c); a[i, C["ncand"]] = len(c); a[i, C["nfiles"]] = len({f for f, _ in c})
         a[i, C["ptok"]] = (u.get("prompt_tokens") or 0) + (ru.get("prompt_tokens") or 0)
         a[i, C["ctok"]] = (u.get("completion_tokens") or 0) + (ru.get("completion_tokens") or 0)
@@ -93,6 +96,9 @@ for path in sorted(RUNS.glob("*.jsonl")):
     method, model, cfg, run = path.stem.split("__")
     if "permissive" in cfg: continue  # prompt ablation, evaluated by evaluate_ablations.py
     data[(method, model)][int(run[1:])] = per_q(load(path), (method, model, int(run[1:])))
+for path in sorted(TABLE_RUNS.glob("*.jsonl")) if TABLE_RUNS.exists() else []:
+    _, model, cfg, run = path.stem.split("__"); method = cfg.split("-")[0]; rows = load(path)
+    if set(QIDS) <= set(rows): data[(method, model)][int(run[1:])] = per_q(rows, (method, model, int(run[1:])))
 
 res = {"per_run": {}, "mean_std": {}, "by_group": {}, "bootstrap": {}, "missed_gold": {}, "consistency": {}}
 table = []
@@ -108,7 +114,7 @@ for m in MODELS:
         pooled = np.concatenate(list(runs.values()))
         idx = np.tile(np.arange(len(QIDS)), len(runs))
         res["by_group"][f"{meth}|{m}"] = {g: {k: round(float(v), 4) for k, v in summ(pooled[sel[idx]]).items() if k in ("P", "R", "F1", "EM", "SHR", "CandRecall", "FileRecall")} | {"n": int(sel.sum())}
-                                          for g, sel in [("Easy", DIFF == "Easy"), ("Medium", DIFF == "Medium"), ("Hard", DIFF == "Hard"), ("dev", SPLIT == "dev"), ("test", SPLIT == "test")]}
+                                          for g, sel in [("Easy", DIFF == "Easy"), ("Medium", DIFF == "Medium"), ("Hard", DIFF == "Hard"), ("dev", SPLIT == "dev"), ("test", SPLIT == "test")] if sel.any()}
         if len(runs) > 1:
             same = sum(len({preds[(meth, m, r, q)] for r in runs if (meth, m, r, q) in preds}) == 1 for q in QIDS)
             res["consistency"][f"{meth}|{m}"] = round(same / len(QIDS), 4)
@@ -126,7 +132,7 @@ def stack(meth, m, runs): return np.stack([data[(meth, m)][r] for r in runs])  #
 fns = {"F1": lambda x: summ(x)["F1"], "P": lambda x: summ(x)["P"], "R": lambda x: summ(x)["R"], "EM": lambda x: summ(x)["EM"], "SHR": lambda x: summ(x)["SHR"]}
 print("\npaired bootstrap (a - b), counts pooled over shared runs, 95% CI, * = excludes 0")
 for m in MODELS:
-    for a, b in [("hier", "flat"), ("hier", "text_rag"), ("hier", "llm_only"), ("flat", "text_rag"), ("text_rag", "llm_only"), ("router", "flat"), ("router", "hier"), ("gated", "flat"), ("router", "flatn"), ("flatn", "flat")]:
+    for a, b in [("hier", "flat"), ("hier", "text_rag"), ("hier", "llm_only"), ("flat", "text_rag"), ("text_rag", "llm_only"), ("router", "flat"), ("router", "hier"), ("gated", "flat"), ("router", "flatn"), ("flatn", "flat"), ("router", "text_rag"), ("gated", "hier"), ("text_rag", "mantable"), ("flat", "mantable"), ("flat", "kgrows"), ("mantable", "text_rag"), ("router", "mantable"), ("hier", "flat")]:
         if (a, m) not in data or (b, m) not in data: continue
         runs = sorted(set(data[(a, m)]) & set(data[(b, m)])); A, Bm = stack(a, m, runs), stack(b, m, runs); out = []
         for name, fn in fns.items():
@@ -135,6 +141,18 @@ for m in MODELS:
             res["bootstrap"][f"{m}|{a}-{b}|{name}"] = [round(float(pt), 4), round(float(lo), 4), round(float(hi), 4), len(runs)]
             out.append(f"{name} {pt:+.4f} [{lo:+.4f},{hi:+.4f}]{'*' if lo > 0 or hi < 0 else ' '}")
         print(f"  {m:18s} {a:8s}-{b:8s} (runs={len(runs)}): " + "  ".join(out))
+
+res["bootstrap_group"] = {}
+for m in MODELS:  # routing vs direct entity retrieval within each difficulty level
+    if ("router", m) not in data or ("flat", m) not in data: continue
+    runs = sorted(set(data[("router", m)]) & set(data[("flat", m)])); A, Bm = stack("router", m, runs), stack("flat", m, runs)
+    for g in ("Easy", "Medium", "Hard"):
+        sel = np.where(DIFF == g)[0]; Bg = np.random.default_rng(11).integers(0, len(sel), size=(2000, len(sel)))
+        for name in ("F1", "P", "R", "EM"):
+            fn = fns[name]; Ag, Bgm = A[:, sel], Bm[:, sel]
+            pt = fn(Ag.reshape(-1, len(COLS))) - fn(Bgm.reshape(-1, len(COLS)))
+            d = np.array([fn(Ag[:, ix].reshape(-1, len(COLS))) - fn(Bgm[:, ix].reshape(-1, len(COLS))) for ix in Bg]); lo, hi = np.percentile(d, [2.5, 97.5])
+            res["bootstrap_group"][f"{m}|router-flat|{g}|{name}"] = [round(float(pt), 4), round(float(lo), 4), round(float(hi), 4)]
 
 print("\nF1 by difficulty / split (pooled over runs)")
 for key, g in res["by_group"].items(): print(f"  {key:32s} " + "  ".join(f"{n} {d['F1']:.4f}" for n, d in g.items()))

@@ -5,7 +5,7 @@ file's own chapter (A1) or for that file in the Chapter-1 overview (A2); 'mentio
 appears in running text of the file's chapter (B); otherwise the rejection is confirmed.
 """
 from __future__ import annotations
-import csv, json, re, sys
+import csv, json, os, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -14,7 +14,8 @@ import run_revision as rr
 from swat_qa.retrieval import SWATQAPredictor
 from swat_qa.text import normalize_param_code, safe_text
 
-RUNS = Path("output/experiment/revision/runs"); OUT = Path("output/experiment/revision/eval")
+RUNS = Path(os.environ.get("EVAL_RUNS", "output/experiment/revision")) / "runs"; OUT = Path(os.environ.get("EVAL_OUT", "output/experiment/revision/eval"))
+KEEP = {s["query_id"] for s in json.loads(Path(os.environ.get("EVAL_GOLD", str(rr.DATASET))).read_text()) if os.environ.get("EVAL_SPLIT", "all") in ("all", s["split"])}
 V = SWATQAPredictor(kg_path=rr.KG, retrieval_backend="sparse").views
 lines = A.MANUAL.read_text(encoding="utf-8").splitlines(); full_sq = A.squash("\n".join(lines)); bounds = A.load_sections(lines)
 sec_sq, sec_vars_sq, sec_vars_bare = {}, {}, {}
@@ -39,9 +40,10 @@ def grade(file_name, code):
 pcodes = {k[1] for k in V.parameters}; summary = defaultdict(Counter); rows = []; totals = Counter()
 for path in sorted(RUNS.glob("*.jsonl")):
     method, model, cfg, run = path.stem.split("__")
+    if "permissive" in cfg: continue  # prompt ablation is not part of the audit
     for line in path.open(encoding="utf-8"):
         r = json.loads(line)
-        if r.get("error"): continue
+        if r.get("error") or r["query_id"] not in KEEP: continue
         gold = {rr.key_of(V, x["file"], x["parameter"])[:2] for x in r["gold_paths"]}; seen = set()
         for it in r.get("raw_pairs") or []:
             f0, p0 = safe_text(it.get("file")), safe_text(it.get("parameter")); t = V.canonicalize_tuple(f0, p0); k = (t.file, normalize_param_code(t.parameter))

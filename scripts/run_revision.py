@@ -37,7 +37,7 @@ from swat_qa.text import normalize_param_code, parse_llm_json, safe_text  # noqa
 
 KG = Path("dataset/revision/swat_kg_v2.json")
 KG_INDEX = Path("dataset/revision/kg_index")
-DATASET = Path("dataset/revision/swat_qa_golden_v2.json")
+DATASET = Path("dataset/revision/swat_qa_golden_v3.json")
 RAG_INDEX = Path("rag/index/manual_qwen3_0.6b")
 MAX_TUPLES = 20
 

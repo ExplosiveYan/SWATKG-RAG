@@ -1,12 +1,13 @@
 """Extra numbers requested by the reviewers, from the main runs (3 runs pooled)."""
 from __future__ import annotations
-import json, sys, statistics as st
+import json, os, sys, statistics as st
 from collections import Counter, defaultdict
 from pathlib import Path
 sys.path.insert(0, "."); sys.path.insert(0, "scripts")
 import run_revision as rr
 from swat_qa.retrieval import SWATQAPredictor
-RUNS = Path("output/experiment/revision/runs")
+RUNS = Path(os.environ.get("EVAL_RUNS", "output/experiment/revision")) / "runs"
+KEEP = {s["query_id"] for s in json.loads(Path(os.environ.get("EVAL_GOLD", str(rr.DATASET))).read_text()) if os.environ.get("EVAL_SPLIT", "all") in ("all", s["split"])}
 V = SWATQAPredictor(kg_path=rr.KG, retrieval_backend="sparse").views
 k2 = lambda x: rr.key_of(V, x["file"], x["parameter"])[:2]
 by_file = defaultdict(set)
@@ -14,11 +15,11 @@ for f, p in V.parameters: by_file[f].add(p)
 out = {}
 for path in sorted(RUNS.glob("*__r[123].jsonl")):
     method, model, cfg, run = path.stem.split("__")
-    if "permissive" in cfg or method not in ("llm_only", "text_rag", "flat", "hier"): continue
+    if "permissive" in cfg or method not in ("llm_only", "text_rag", "flat", "hier", "router"): continue
     key = f"{method}|{model}"; d = out.setdefault(key, {"ooc": 0, "ooc_gold": 0, "pred": 0, "trunc": 0, "inv": 0, "ptok": [], "ncand": [], "miss": defaultdict(Counter), "gold": Counter(), "irrelevant_valid": 0})
     for line in path.open(encoding="utf-8"):
         r = json.loads(line)
-        if r.get("error"): continue
+        if r.get("error") or r["query_id"] not in KEEP: continue
         g = {k2(x) for x in r["gold_paths"]}; p = {k2(x) for x in r["predicted_paths"]}; c = {k2(x) for x in r["candidates"]}
         d["pred"] += len(p); d["ptok"].append((r.get("usage") or {}).get("prompt_tokens") or 0); d["ncand"].append(len(c))
         for k in p:
@@ -46,4 +47,4 @@ for key, d in out.items():
     print(key, {k: v for k, v in res[key].items() if k != "miss_by_difficulty"})
     for df in ("Easy", "Medium", "Hard"):
         if df in res[key]["miss_by_difficulty"]: print("     ", df, res[key]["miss_by_difficulty"][df])
-Path("output/experiment/revision/eval/extra_analysis.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+(Path(os.environ.get("EVAL_OUT", "output/experiment/revision/eval")) / "extra_analysis.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
